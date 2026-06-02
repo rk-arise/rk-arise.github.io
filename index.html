@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakesh B R — Staff Engineer · AI/ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* Base — dark slate */
+  --bg:       #0d1117;
+  --surface:  #161b27;
+  --surface2: #1e2535;
+  --ink:      #f1f5f9;
+  --body:     #cbd5e1;
+  --muted:    #64748b;
+  --light:    #3d4f6b;
+  --rule:     #1e2d45;
+  --rule-lt:  #162035;
+
+  /* Brand palette */
+  --navy:     #38bdf8;
+  --navy-d:   #0c1a2e;
+  --teal:     #2dd4bf;
+  --teal-lt:  rgba(45,212,191,0.12);
+  --purple:   #a78bfa;
+  --purple-lt:rgba(167,139,250,0.12);
+  --amber:    #fbbf24;
+  --amber-lt: rgba(251,191,36,0.12);
+  --emerald:  #34d399;
+  --emerald-lt:rgba(52,211,153,0.12);
+  --rose:     #fb7185;
+  --rose-lt:  rgba(251,113,133,0.12);
+  --sky:      #38bdf8;
+  --sky-lt:   rgba(56,189,248,0.12);
+
+  /* Layer colors */
+  --l1: #3b82f6; --l1-lt: rgba(59,130,246,0.15);
+  --l2: #a78bfa; --l2-lt: rgba(167,139,250,0.15);
+  --l3: #2dd4bf; --l3-lt: rgba(45,212,191,0.15);
+  --l4: #34d399; --l4-lt: rgba(52,211,153,0.15);
+  --l5: #fbbf24; --l5-lt: rgba(251,191,36,0.15);
+  --l6: #64748b; --l6-lt: rgba(100,116,139,0.15);
+
+  --f-serif: 'Lora', Georgia, serif;
+  --f-sans:  'Source Sans 3', system-ui, sans-serif;
+  --f-mono:  'IBM Plex Mono', monospace;
+
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  background-color:var(--bg);
+  background-image: radial-gradient(rgba(56,189,248,0.06) 1px, transparent 1px);
+  background-size:28px 28px;
+  color:var(--body);font-family:var(--f-sans);line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── HERO ─────────────────────────────── */
+.hero{
+  background: linear-gradient(135deg, #06090f 0%, var(--navy-d) 60%, #0d1a2e 100%);
+  padding: 40px 40px 32px;
+  position: relative;
+  overflow: hidden;
+  border-bottom:1px solid var(--rule);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(45,212,191,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(167,139,250,0.07) 0%, transparent 50%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:24px;position:relative;z-index:1}
+.hero-avatar{
+  width:76px;height:76px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  border:3px solid rgba(255,255,255,0.25);box-shadow:0 0 0 1px rgba(255,255,255,0.1);
+}
+.hero-body{flex:1}
+.hero-name{font-family:var(--f-serif);font-size:1.9rem;font-weight:700;color:#fff;letter-spacing:-0.01em;line-height:1.15}
+.hero-title{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-top:4px;letter-spacing:0.03em}
+.hero-contacts{display:flex;flex-wrap:wrap;gap:0.15rem 1.2rem;margin-top:10px}
+.hero-contacts a{font-size:0.8rem;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:4px;transition:color 0.15s}
+.hero-contacts a:hover{color:#fff;text-decoration:none}
+.hero-dl{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:14px;font-size:0.78rem;font-weight:700;
+  color:#06090f;background:var(--teal);
+  padding:7px 20px;border-radius:4px;
+  transition:opacity 0.15s;letter-spacing:0.03em;
+}
+.hero-dl:hover{opacity:0.85;text-decoration:none}
+
+/* ── TAB NAV ──────────────────────────── */
+.tab-nav{
+  display:flex;background:#0a0f1c;
+  border-bottom:1px solid var(--rule);
+  overflow-x:auto;position:sticky;top:0;z-index:100;
+  scrollbar-width:none;box-shadow:0 1px 12px rgba(0,0,0,0.4);
+}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{
+  padding:12px 18px;font-size:0.73rem;font-weight:600;
+  font-family:var(--f-sans);color:var(--muted);
+  cursor:pointer;border:none;background:none;white-space:nowrap;
+  transition:color 0.15s,background 0.15s;
+  border-bottom:2px solid transparent;
+  text-transform:uppercase;letter-spacing:0.07em;
+}
+.tab-btn:hover{color:var(--ink);background:rgba(56,189,248,0.05)}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);background:rgba(45,212,191,0.06)}
+
+/* ── CONTENT ──────────────────────────── */
+.tab-content{display:none}
+.tab-content.active{display:block}
+.content-area{max-width:1100px;margin:0 auto;padding:36px 40px 64px}
+
+/* ── SECTION HEADING ──────────────────── */
+.section-heading{
+  font-family:var(--f-serif);font-size:0.88rem;font-weight:700;
+  color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;
+  padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:1.4rem;
+}
+
+/* ── OVERVIEW ─────────────────────────── */
+.overview-top{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+@media(max-width:700px){.overview-top{grid-template-columns:1fr}}
+
+.about-text{font-size:1rem;line-height:1.85;color:var(--body)}
+.about-text+.about-text{margin-top:0.9rem}
+
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi-card{
+  padding:14px 16px;border-radius:var(--radius);
+  border:1px solid var(--rule);background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.kpi-val{font-family:var(--f-serif);font-size:1.5rem;font-weight:700;line-height:1}
+.kpi-lbl{font-size:0.75rem;color:var(--muted);margin-top:3px;line-height:1.3}
+.kpi-card.c-teal   .kpi-val{color:var(--teal)}
+.kpi-card.c-purple .kpi-val{color:var(--purple)}
+.kpi-card.c-amber  .kpi-val{color:var(--amber)}
+.kpi-card.c-navy   .kpi-val{color:var(--navy)}
+.kpi-card.c-emerald.kpi-val{color:var(--emerald)}
+.kpi-card.c-rose   .kpi-val{color:var(--rose)}
+
+.hl-list{display:flex;flex-direction:column;gap:8px}
+.hl-item{
+  display:flex;align-items:baseline;gap:10px;
+  padding:9px 14px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:0 var(--radius) var(--radius) 0;
+  font-size:0.875rem;box-shadow:var(--shadow);
+}
+.hl-item.c-teal   {border-left:3px solid var(--teal)}
+.hl-item.c-purple {border-left:3px solid var(--purple)}
+.hl-item.c-amber  {border-left:3px solid var(--amber)}
+.hl-item.c-navy   {border-left:3px solid var(--navy)}
+.hl-item.c-emerald{border-left:3px solid var(--emerald)}
+.hl-item.c-rose   {border-left:3px solid var(--rose)}
+.hl-item strong{font-weight:600;color:var(--ink)}
+
+/* ── EXPERIENCE ───────────────────────── */
+.exp-block{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:22px 24px;
+  margin-bottom:16px;box-shadow:var(--shadow);
+  border-left:4px solid var(--navy);
+}
+.exp-block.bhn{border-left-color:var(--teal)}
+.exp-block.ribbon-lead{border-left-color:var(--purple)}
+.exp-block.ribbon-ta{border-left-color:var(--amber)}
+
+.exp-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.exp-company{font-size:1rem;font-weight:700;color:var(--ink)}
+.exp-current{
+  font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--teal);background:var(--teal-lt);border:1px solid rgba(13,148,136,0.3);
+  border-radius:3px;padding:1px 7px;margin-left:8px;vertical-align:middle;
+}
+.exp-period{font-family:var(--f-mono);font-size:0.72rem;color:var(--muted);white-space:nowrap}
+.exp-role{font-size:0.875rem;font-style:italic;color:var(--muted);margin-bottom:10px}
+.exp-bullets{padding-left:1.15rem}
+.exp-bullets li{font-size:0.95rem;color:var(--body);margin-bottom:6px;line-height:1.7}
+.exp-bullets li::marker{color:var(--navy)}
+.exp-tech{margin-top:10px;font-size:0.79rem;color:var(--muted);line-height:1.6}
+.exp-tech strong{color:var(--body);font-weight:600}
+
+/* ── SKILLS ───────────────────────────── */
+.skills-layout{display:grid;grid-template-columns:340px 1fr;gap:2.5rem;align-items:start}
+@media(max-width:780px){.skills-layout{grid-template-columns:1fr}}
+
+/* Donut chart */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.donut-svg{width:200px;height:200px}
+.donut-legend{width:100%;display:flex;flex-direction:column;gap:7px}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--body)}
+.legend-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.legend-pct{font-family:var(--f-mono);font-size:0.72rem;color:var(--muted);margin-left:auto}
+
+.skills-table{width:100%;border-collapse:collapse}
+.skills-table tr{vertical-align:top}
+.skills-table td{padding:0.75rem 0;border-bottom:1px solid var(--rule);font-size:0.95rem;line-height:1.7}
+.skills-table tr:last-child td{border-bottom:none}
+.skill-cat{
+  font-weight:700;color:var(--ink);width:200px;
+  padding-right:1.5rem;white-space:nowrap;font-size:0.85rem;
+  display:flex;align-items:center;gap:7px;
+}
+.skill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:1px}
+.skill-list{color:var(--body)}
+
+/* ── ARCHITECTURE MAP ─────────────────── */
+.arch-section{margin-bottom:2.5rem}
+.arch-title-bar{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.arch-title-bar .arch-label{
+  font-size:0.75rem;font-weight:600;color:var(--muted);
+  letter-spacing:0.08em;text-transform:uppercase;
+}
+.arch-layers{border-radius:var(--radius);overflow:hidden;border:1px solid var(--rule);box-shadow:var(--shadow)}
+.arch-row{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--rule);min-height:54px;transition:filter 0.15s}
+.arch-row:last-child{border-bottom:none}
+.arch-row:hover{filter:brightness(0.97)}
+.arch-row-label{
+  display:flex;align-items:center;
+  padding:10px 14px;border-right:1px solid rgba(255,255,255,0.25);
+  font-size:0.7rem;font-weight:700;color:#fff;
+  text-transform:uppercase;letter-spacing:0.07em;line-height:1.3;
+}
+.arch-row.layer1 .arch-row-label{background:var(--l1)}
+.arch-row.layer2 .arch-row-label{background:var(--l2)}
+.arch-row.layer3 .arch-row-label{background:var(--l3)}
+.arch-row.layer4 .arch-row-label{background:var(--l4)}
+.arch-row.layer5 .arch-row-label{background:var(--l5)}
+.arch-row.layer6 .arch-row-label{background:var(--l6)}
+
+.arch-row.layer1{background:var(--l1-lt)}
+.arch-row.layer2{background:var(--l2-lt)}
+.arch-row.layer3{background:var(--l3-lt)}
+.arch-row.layer4{background:var(--l4-lt)}
+.arch-row.layer5{background:var(--l5-lt)}
+.arch-row.layer6{background:var(--l6-lt)}
+
+.arch-row-items{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;align-items:center}
+.arch-chip{
+  font-family:var(--f-mono);font-size:0.68rem;padding:3px 10px;
+  border-radius:4px;background:rgba(0,0,0,0.25);
+  border:1px solid rgba(255,255,255,0.1);color:var(--ink);
+  font-weight:500;
+}
+.arch-chip.primary{background:rgba(0,0,0,0.4);font-weight:700;border-color:rgba(255,255,255,0.2);color:#fff}
+
+/* ── AI LAB CARDS ─────────────────────── */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.lab-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+.lab-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.1);transform:translateY(-2px)}
+.lab-card-bar{height:4px}
+.lab-card-bar.c-teal   {background:var(--teal)}
+.lab-card-bar.c-purple {background:var(--purple)}
+.lab-card-bar.c-amber  {background:var(--amber)}
+.lab-card-bar.c-emerald{background:var(--emerald)}
+.lab-card-bar.c-navy   {background:var(--navy)}
+.lab-card-bar.c-sky    {background:var(--sky)}
+.lab-card-bar.c-rose   {background:var(--rose)}
+.lab-card-bar.c-indigo {background:#4f46e5}
+
+.lab-card-body{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:6px}
+.lab-card-title{font-weight:700;font-size:0.9rem;color:var(--ink)}
+.lab-card-meta{font-family:var(--f-mono);font-size:0.67rem;color:var(--muted)}
+.lab-card-desc{font-size:0.845rem;color:var(--body);line-height:1.65;flex:1}
+.lab-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.lab-tag{
+  font-family:var(--f-mono);font-size:0.64rem;padding:2px 8px;border-radius:3px;
+  background:var(--rule-lt);color:var(--muted);border:1px solid var(--rule);
+}
+.lab-link{font-family:var(--f-mono);font-size:0.71rem;color:var(--navy);margin-top:6px}
+.lab-link:hover{text-decoration:underline}
+.private-badge{font-size:0.6rem;font-family:var(--f-mono);font-weight:600;background:var(--surface2);border:1px solid var(--rule);color:var(--muted);border-radius:3px;padding:1px 6px;vertical-align:middle;margin-left:5px;letter-spacing:0.04em;text-transform:uppercase}
+
+/* GitHub repo grid */
+.gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:1.5rem}
+.gh-repo{
+  padding:12px 14px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);transition:border-color 0.15s;
+}
+.gh-repo:hover{border-color:var(--teal)}
+.gh-repo-name{font-family:var(--f-mono);font-size:0.77rem;font-weight:500;color:var(--navy)}
+.gh-repo-desc{font-size:0.79rem;color:var(--muted);line-height:1.5;margin-top:3px}
+.gh-repo-meta{font-family:var(--f-mono);font-size:0.64rem;color:var(--light);margin-top:4px}
+
+/* ── PROJECTS ─────────────────────────── */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.proj-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:18px 20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+}
+.proj-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.proj-name{font-weight:700;font-size:0.9rem;color:var(--ink)}
+.proj-year{font-family:var(--f-mono);font-size:0.67rem;color:var(--light);white-space:nowrap;margin-top:2px}
+.proj-desc{font-size:0.92rem;color:var(--body);line-height:1.7;flex:1}
+.proj-link{font-family:var(--f-mono);font-size:0.71rem;color:var(--navy)}
+.proj-link:hover{text-decoration:underline}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.proj-tag{
+  font-family:var(--f-mono);font-size:0.64rem;padding:2px 8px;
+  border-radius:3px;background:var(--rule-lt);color:var(--muted);border:1px solid var(--rule);
+}
+
+/* ── EDUCATION ────────────────────────── */
+.edu-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.edu-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.edu-card.iitk{border-top:4px solid var(--navy)}
+.edu-card.nmit{border-top:4px solid var(--teal)}
+.edu-school{font-weight:700;font-size:0.95rem;color:var(--ink)}
+.edu-degree{font-size:0.9rem;color:var(--body);margin:4px 0}
+.edu-period{font-family:var(--f-mono);font-size:0.72rem;color:var(--muted)}
+.edu-gpa{
+  display:inline-block;margin-top:8px;
+  font-family:var(--f-mono);font-size:0.8rem;font-weight:700;
+  color:var(--teal);background:var(--teal-lt);
+  border:1px solid rgba(45,212,191,0.25);border-radius:4px;padding:3px 10px;
+}
+.edu-courses{font-size:0.8rem;color:var(--muted);margin-top:8px;line-height:1.65}
+
+/* ── CREDENTIALS ──────────────────────── */
+.cert-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.cert-cards{grid-template-columns:1fr}}
+
+.cert-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,0.07);
+  display:flex;flex-direction:column;
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+.cert-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.12);transform:translateY(-3px)}
+
+.cert-card-header{
+  padding:28px 28px 24px;
+  display:flex;align-items:flex-start;gap:18px;
+}
+.cert-card-header.k8s{background:linear-gradient(135deg,rgba(59,130,246,0.15) 0%,rgba(59,130,246,0.05) 100%)}
+.cert-card-header.ai {background:linear-gradient(135deg,rgba(167,139,250,0.15) 0%,rgba(167,139,250,0.05) 100%)}
+.cert-card-header.az {background:linear-gradient(135deg,rgba(56,189,248,0.15) 0%,rgba(56,189,248,0.05) 100%)}
+
+.cert-icon{
+  width:56px;height:56px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  background:var(--surface2);box-shadow:0 2px 8px rgba(0,0,0,0.3);
+  border:1px solid var(--rule);
+}
+.cert-card-title{flex:1}
+.cert-name{font-family:var(--f-serif);font-weight:700;font-size:1.05rem;color:var(--ink);line-height:1.3}
+.cert-issuer-badge{
+  display:inline-block;margin-top:8px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;
+}
+.cert-issuer-badge.k8s{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.25)}
+.cert-issuer-badge.ai {background:rgba(167,139,250,0.15);color:#c4b5fd;border:1px solid rgba(167,139,250,0.25)}
+.cert-issuer-badge.az {background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid rgba(56,189,248,0.25)}
+
+.cert-card-body{padding:20px 28px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.cert-meta-row{display:flex;gap:16px;flex-wrap:wrap}
+.cert-meta-item{display:flex;flex-direction:column;gap:2px}
+.cert-meta-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--light)}
+.cert-meta-value{font-family:var(--f-mono);font-size:0.78rem;color:var(--body);font-weight:500}
+.cert-desc{font-size:0.88rem;color:var(--muted);line-height:1.7}
+.cert-skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cert-skill-tag{
+  font-size:0.72rem;padding:3px 10px;border-radius:20px;
+  background:var(--surface2);color:var(--body);border:1px solid var(--rule);
+  font-weight:500;
+}
+.cert-id{font-family:var(--f-mono);font-size:0.7rem;color:var(--light);margin-top:4px}
+
+/* full-span card for 3rd cert */
+.cert-card.full{grid-column:1/-1;max-width:calc(50% - 10px)}
+
+/* ── AWARDS ───────────────────────────── */
+.award-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.award-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:20px 22px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;
+}
+.award-card.gold  {border-top:4px solid #d97706}
+.award-card.silver{border-top:4px solid #475569}
+.award-card.teal  {border-top:4px solid var(--teal)}
+.award-card.purple{border-top:4px solid var(--purple)}
+
+.award-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.award-title{font-weight:700;font-size:0.92rem;color:var(--ink)}
+.award-year{font-family:var(--f-mono);font-size:0.68rem;color:var(--light);white-space:nowrap}
+.award-org{font-size:0.8rem;font-weight:600;color:var(--navy)}
+.award-desc{font-size:0.9rem;color:var(--body);line-height:1.7}
+.award-citation{
+  font-size:0.79rem;color:var(--muted);font-style:italic;
+  border-left:2px solid var(--rule);padding-left:12px;
+  margin-top:4px;line-height:1.65;
+}
+
+/* ── STRATEGY ─────────────────────────── */
+.strategy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.strategy-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:20px 22px;
+  box-shadow:var(--shadow);
+}
+.strategy-card-title{
+  font-weight:700;font-size:0.88rem;color:var(--ink);
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.strategy-icon{
+  width:28px;height:28px;border-radius:6px;display:flex;align-items:center;
+  justify-content:center;font-size:0.85rem;flex-shrink:0;
+}
+.strategy-list{padding-left:1.1rem}
+.strategy-list li{font-size:0.87rem;color:var(--body);margin-bottom:5px;line-height:1.65}
+.strategy-list li::marker{color:var(--navy)}
+
+/* ── MENTORING ────────────────────────── */
+.mentee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:2rem}
+.mentee-card{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);
+}
+.mentee-card.c1{border-top:4px solid var(--teal)}
+.mentee-card.c2{border-top:4px solid var(--purple)}
+.mentee-card.c3{border-top:4px solid var(--amber)}
+.mentee-card-num{font-family:var(--f-serif);font-size:1.4rem;font-weight:700;color:var(--rule);margin-bottom:6px}
+.mentee-card-title{font-weight:700;font-size:0.88rem;color:var(--ink);margin-bottom:6px}
+.mentee-card-desc{font-size:0.86rem;color:var(--body);line-height:1.7}
+
+/* ── FOOTER ───────────────────────────── */
+footer{
+  border-top:1px solid var(--rule);
+  padding:1.25rem 40px 1.75rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
+  max-width:1100px;margin:0 auto;
+}
+footer p{font-size:0.76rem;color:var(--light);font-family:var(--f-mono)}
+
+/* ── DIVIDERS ─────────────────────────── */
+.div{border:none;border-top:1px solid var(--rule);margin:1.6rem 0}
+
+/* ── MOBILE ───────────────────────────── */
+@media(max-width:680px){
+  .hero{padding:24px 20px 20px}
+  .hero-inner{gap:14px}
+  .hero-avatar{width:60px;height:60px}
+  .hero-name{font-size:1.5rem}
+  .content-area{padding:24px 18px 48px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .skills-layout{grid-template-columns:1fr}
+  footer{padding:1rem 18px 1.5rem}
+}
+
+/* ── PRINT ────────────────────────────── */
+@media(max-width:680px){
+  .hero{padding:24px 18px 20px}
+  .hero-name{font-size:1.5rem}
+  .content-area{padding:24px 18px 48px}
+  footer{padding:1rem 18px 1.5rem}
+}
+@media print{
+  .tab-nav{display:none}
+  .tab-content{display:block!important}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-body">
+      <h1 class="hero-name">Rakesh B R</h1>
+      <div class="hero-title">Staff Engineer &nbsp;·&nbsp; AI/ML Engineer &nbsp;·&nbsp; Bangalore, India</div>
+      <div class="hero-contacts">
+        <a href="mailto:rakeshbr98@gmail.com">rakeshbr98@gmail.com</a>
+        <a href="https://linkedin.com/in/rakesh-b-r" target="_blank">linkedin.com/in/rakesh-b-r</a>
+        <a href="https://github.com/rk-arise" target="_blank">github.com/rk-arise</a>
+      </div>
+      <a href="IITK/Rakesh_BR_Master_Resume.pdf" class="hero-dl" download>↓ Download Resume PDF</a>
+    </div>
+  </div>
+</header>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="overview">Overview</button>
+  <button class="tab-btn" data-tab="experience">Experience</button>
+  <button class="tab-btn" data-tab="skills">Technical Skills</button>
+  <button class="tab-btn" data-tab="architecture">Architecture Maps</button>
+  <button class="tab-btn" data-tab="ailab">AI Lab &amp; Experiments</button>
+  <button class="tab-btn" data-tab="projects">Key Projects</button>
+  <button class="tab-btn" data-tab="strategy">Strategy &amp; Advisory</button>
+  <button class="tab-btn" data-tab="education">Education</button>
+  <button class="tab-btn" data-tab="credentials">Credentials</button>
+  <button class="tab-btn" data-tab="awards">Awards</button>
+  <button class="tab-btn" data-tab="mentoring">Teaching &amp; Mentoring</button>
+</nav>
+
+<!-- ══ OVERVIEW ══ -->
+<div class="tab-content active" id="tab-overview">
+  <div class="content-area">
+    <h2 class="section-heading">About Me</h2>
+    <div class="overview-top">
+      <div>
+        <p class="about-text">A results-driven software engineer with 7+ years of experience in AI/ML, cloud infrastructure, and platform engineering. Expertise in building agentic AI systems, LLM-based pipelines, Kubernetes orchestration, and distributed microservice architectures.</p>
+        <p class="about-text">Currently a Staff Engineer at BlackHawk Networks building multi-agent security platforms, while completing an E-Masters in AI &amp; ML at IIT Kanpur (CPI 8.83). Passionate about turning ideas into models and models into production systems.</p>
+        <div class="kpi-grid" style="margin-top:1.2rem">
+          <div class="kpi-card c-teal"><div class="kpi-val">7+</div><div class="kpi-lbl">Years Engineering Experience</div></div>
+          <div class="kpi-card c-purple"><div class="kpi-val">160+</div><div class="kpi-lbl">JIRA Tickets Resolved</div></div>
+          <div class="kpi-card c-amber"><div class="kpi-val">30%</div><div class="kpi-lbl">Uptime Improvement via Geo-HA</div></div>
+          <div class="kpi-card c-navy"><div class="kpi-val">40%</div><div class="kpi-lbl">Less Manual Ops via IaC</div></div>
+        </div>
+      </div>
+      <div class="hl-list">
+        <div class="hl-item c-teal"><strong>Current</strong> Staff Engineer, BlackHawk Networks</div>
+        <div class="hl-item c-navy"><strong>IIT Kanpur</strong> E-Masters in AI &amp; ML · CPI 8.83</div>
+        <div class="hl-item c-amber"><strong>COO Excellence Award 2025</strong> Acumen Builder · Altice win</div>
+        <div class="hl-item c-emerald"><strong>BE Innovative 2026</strong> Multi-Agent SOC Platform</div>
+        <div class="hl-item c-purple"><strong>Agentic AI</strong> LangGraph · LangFlow · RAG · MCP</div>
+        <div class="hl-item c-teal"><strong>Cloud-Native</strong> Kubernetes · Azure · AWS · OpenShift</div>
+        <div class="hl-item c-rose"><strong>CKAD Certified</strong> Azure AZ-204 · Coursera Gen AI</div>
+        <div class="hl-item c-navy"><strong>Mentored 3 Engineers</strong> at Ribbon Communications</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXPERIENCE ══ -->
+<div class="tab-content" id="tab-experience">
+  <div class="content-area">
+    <h2 class="section-heading">Work Experience</h2>
+
+    <div class="exp-block bhn">
+      <div class="exp-header">
+        <div><span class="exp-company">BlackHawk Networks</span><span class="exp-current">Current</span></div>
+        <span class="exp-period">Mar 2026 – Present</span>
+      </div>
+      <div class="exp-role">Staff Engineer</div>
+      <ul class="exp-bullets">
+        <li>Developed a multi-agent SOC Agent for vulnerability scoring, analysis, and detection using AWS Bedrock and LangGraph.</li>
+        <li>Built Gen AI solution for infrastructure vulnerability resolution using Claude AI integrated with Prisma Cloud.</li>
+        <li>Engineered agent-based wiki document scanning with LangChain and PII data mapper for compliance automation.</li>
+        <li>Fine-tuned LLM models with LoRA for domain-specific security tasks, optimising inference latency and accuracy.</li>
+        <li>Received BE Innovative 2026 Award for outstanding contributions to the multi-agent SOC platform.</li>
+      </ul>
+      <div class="exp-tech"><strong>Stack:</strong> AWS Bedrock · LangGraph · LangChain · Claude AI · Prisma Cloud · LoRA · Python</div>
+    </div>
+
+    <div class="exp-block ribbon-lead">
+      <div class="exp-header">
+        <span class="exp-company">Ribbon Communications, Bangalore</span>
+        <span class="exp-period">Dec 2022 – Mar 2026</span>
+      </div>
+      <div class="exp-role">Software Engineering Lead</div>
+      <ul class="exp-bullets">
+        <li>Built AI cluster integrating Ribbon Analytics with LLaMA/OpenAI; designed custom LangFlow containers for multi-agent workflow orchestration with Langfuse observability.</li>
+        <li>Developed AI-driven Alarm Remediation Agent using LangGraph + Kafka for real-time fault detection, root cause analysis, and self-healing agentic workflows across distributed systems.</li>
+        <li>Performed LLM fine-tuning and quantization for on-premise deployment, optimising transformer inference latency and memory footprint.</li>
+        <li>Built AI-powered Log Analyser using Ollama + Milvus vector store with Random Forest classifiers for anomaly detection and predictive fault classification.</li>
+        <li>Architected RAG pipeline with Milvus optimisation, embedding selection, chunking strategies, and NER-based guardrails for hallucination mitigation.</li>
+        <li>Designed LangFlow-based multi-agent architecture for Acumen Builder — drove major Altice customer win; received <strong>COO Excellence Award 2025</strong>.</li>
+        <li>Designed RAMP Architecture on Azure with Geo-Redundant deployment using etcd across OpenShift/Kubernetes on BareMetal — <strong>30% uptime improvement</strong>.</li>
+        <li>Engineered Dual-Stack networking and Multi-Pod microservice architecture for RAMP Platform high availability.</li>
+        <li>Reduced manual intervention by <strong>40%</strong> via Terraform and Ansible; integrated Blackduck, Nessus, and Trivy into CI/CD pipelines.</li>
+        <li>Delivered 13 new features and resolved 160+ JIRA tickets within 1.5 years across platform and microservices.</li>
+      </ul>
+      <div class="exp-tech"><strong>Stack:</strong> LangFlow · LangChain · LangGraph · Langfuse · Milvus · LLaMA · OpenAI · Azure · Kubernetes · OpenShift · Docker · Prometheus · Kafka · Terraform · Helm · Spring Boot · Java · Python</div>
+    </div>
+
+    <div class="exp-block ribbon-ta">
+      <div class="exp-header">
+        <span class="exp-company">Ribbon Communications, Bangalore</span>
+        <span class="exp-period">Aug 2019 – Dec 2022</span>
+      </div>
+      <div class="exp-role">Technical Analyst</div>
+      <ul class="exp-bullets">
+        <li>Resolved production issues on Ribbon Automation Framework (RAF); enhanced SBC for Mellanox NIC and SRIOV support.</li>
+        <li>Executed continuous Nessus security scans on SBC; designed and delivered security remediation plans.</li>
+        <li>Developed RAMP CloudFormation templates for AWS; managed SBC deployments across VMware, KVM, and OpenStack.</li>
+        <li>Developed Puppet and Ansible playbooks for automated network edge device registration to EMS.</li>
+        <li>Integrated SBC metrics with telemetry; designed networking architecture with Policy Server for analytics and routing.</li>
+      </ul>
+      <div class="exp-tech"><strong>Stack:</strong> KVM · VMware · Ansible · Terraform · Elasticsearch · OpenStack · Nessus · Java · Python</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SKILLS ══ -->
+<div class="tab-content" id="tab-skills">
+  <div class="content-area">
+    <h2 class="section-heading">Technical Skills</h2>
+    <div class="skills-layout">
+      <div class="donut-wrap">
+        <!-- SVG Donut Chart: AI/ML 40%, Cloud 25%, DevOps 20%, Programming 15% -->
+        <svg class="donut-svg" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#e5e7eb" stroke-width="32"/>
+          <!-- AI/ML 40% = 175.9 of 439.8 -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#7c3aed" stroke-width="32"
+            stroke-dasharray="175.9 263.9" stroke-dashoffset="109.95" stroke-linecap="butt"/>
+          <!-- Cloud 25% = 109.9 -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#0284c7" stroke-width="32"
+            stroke-dasharray="109.9 329.9" stroke-dashoffset="-65.97" stroke-linecap="butt"/>
+          <!-- DevOps 20% = 87.96 -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#0d9488" stroke-width="32"
+            stroke-dasharray="87.96 351.8" stroke-dashoffset="-175.9" stroke-linecap="butt"/>
+          <!-- Programming 15% = 65.97 -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#d97706" stroke-width="32"
+            stroke-dasharray="65.97 373.8" stroke-dashoffset="-263.9" stroke-linecap="butt"/>
+          <text x="100" y="95" text-anchor="middle" font-family="'Lora',serif" font-size="15" font-weight="700" fill="#111827">Skills</text>
+          <text x="100" y="113" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#6b7280">Distribution</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="legend-row"><div class="legend-dot" style="background:#7c3aed"></div> AI / ML &amp; Gen AI <span class="legend-pct">40%</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#0284c7"></div> Cloud &amp; Infrastructure <span class="legend-pct">25%</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#0d9488"></div> DevOps &amp; Security <span class="legend-pct">20%</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#d97706"></div> Programming &amp; Frameworks <span class="legend-pct">15%</span></div>
+        </div>
+      </div>
+      <table class="skills-table">
+        <tr>
+          <td class="skill-cat"><div class="legend-dot" style="background:#7c3aed;width:9px;height:9px;border-radius:50%;margin-right:6px;display:inline-block"></div>AI / ML &amp; Gen AI</td>
+          <td class="skill-list">LangChain, LangGraph, LangFlow, Langfuse, RAG Pipeline, Prompt Engineering, Embeddings, Transformers, Model Fine-Tuning, Quantization, MCP, Agentic AI, Multi-Agent Systems, Semantic Search, Vector Stores (Milvus, OpenSearch, FAISS), LLMs (OpenAI, LLaMA, Ollama, AWS Bedrock, Claude), NLP, MLOps, Guardrails, Random Forest, LSTM, GANs, CNN</td>
+        </tr>
+        <tr>
+          <td class="skill-cat"><div class="legend-dot" style="background:#0284c7;width:9px;height:9px;border-radius:50%;margin-right:6px;display:inline-block"></div>Cloud &amp; Infrastructure</td>
+          <td class="skill-list">Azure, AWS (VPC, EC2, ELB, CloudFront, CloudWatch), Kubernetes (OpenShift, AKS, EKS), Docker, Geo-Redundancy, Dual-Stack, Multi-Pod Microservices, Helm, Terraform, Ansible, etcd</td>
+        </tr>
+        <tr>
+          <td class="skill-cat"><div class="legend-dot" style="background:#0d9488;width:9px;height:9px;border-radius:50%;margin-right:6px;display:inline-block"></div>DevOps &amp; Security</td>
+          <td class="skill-list">Jenkins, CI/CD, Cert-Manager, TLS Management, Blackduck, Nessus, Trivy, Prometheus, Kafka, Git, Elasticsearch</td>
+        </tr>
+        <tr>
+          <td class="skill-cat"><div class="legend-dot" style="background:#d97706;width:9px;height:9px;border-radius:50%;margin-right:6px;display:inline-block"></div>Programming</td>
+          <td class="skill-list">Python, Java, Shell Scripting, FastAPI, Spring Boot, Streamlit</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARCHITECTURE MAPS ══ -->
+<div class="tab-content" id="tab-architecture">
+  <div class="content-area">
+
+    <h2 class="section-heading">Multi-Agent AI Stack</h2>
+    <div class="arch-section">
+      <div class="arch-title-bar"><span class="arch-label">Agentic AI Platform — Ribbon Communications &amp; BlackHawk Networks</span></div>
+      <div class="arch-layers">
+        <div class="arch-row layer1">
+          <div class="arch-row-label">User / App</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Streamlit</span><span class="arch-chip primary">FastAPI</span>
+            <span class="arch-chip">Spring Boot REST</span><span class="arch-chip">CLI Tools</span>
+          </div>
+        </div>
+        <div class="arch-row layer2">
+          <div class="arch-row-label">Agent Orchestration</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">LangGraph</span><span class="arch-chip primary">LangFlow</span>
+            <span class="arch-chip">LangChain Chains</span><span class="arch-chip">MCP Tools</span><span class="arch-chip">Multi-Agent Router</span>
+          </div>
+        </div>
+        <div class="arch-row layer3">
+          <div class="arch-row-label">LLM / Models</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">LLaMA (on-prem)</span><span class="arch-chip primary">OpenAI GPT</span>
+            <span class="arch-chip">Ollama</span><span class="arch-chip">AWS Bedrock</span><span class="arch-chip">Claude AI</span><span class="arch-chip">LoRA Fine-Tuned</span>
+          </div>
+        </div>
+        <div class="arch-row layer4">
+          <div class="arch-row-label">RAG / Memory</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Milvus Vector Store</span><span class="arch-chip">OpenSearch</span>
+            <span class="arch-chip">FAISS</span><span class="arch-chip">Embeddings</span><span class="arch-chip">Chunking &amp; Indexing</span><span class="arch-chip">NER Guardrails</span>
+          </div>
+        </div>
+        <div class="arch-row layer5">
+          <div class="arch-row-label">Observability</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Langfuse</span><span class="arch-chip">Prometheus</span>
+            <span class="arch-chip">Kafka Metrics</span><span class="arch-chip">Prompt Tracing</span>
+          </div>
+        </div>
+        <div class="arch-row layer6">
+          <div class="arch-row-label">Infrastructure</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Kubernetes / OpenShift</span><span class="arch-chip">Docker</span>
+            <span class="arch-chip">Helm Charts</span><span class="arch-chip">Azure</span><span class="arch-chip">AWS EKS</span><span class="arch-chip">Terraform</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-heading" style="margin-top:2rem">RAMP Platform — Geo-Redundant Architecture</h2>
+    <div class="arch-section">
+      <div class="arch-title-bar"><span class="arch-label">Ribbon Communications — Azure / OpenShift / Kubernetes BareMetal · 30% Uptime Improvement</span></div>
+      <div class="arch-layers">
+        <div class="arch-row layer1">
+          <div class="arch-row-label">Application</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">RAMP APIs</span><span class="arch-chip">Spring Boot Microservices</span><span class="arch-chip">Analytics UI</span>
+          </div>
+        </div>
+        <div class="arch-row layer2">
+          <div class="arch-row-label">Container Platform</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">OpenShift</span><span class="arch-chip primary">Kubernetes BareMetal</span>
+            <span class="arch-chip">AKS (Azure)</span><span class="arch-chip">EKS (AWS)</span><span class="arch-chip">Helm</span>
+          </div>
+        </div>
+        <div class="arch-row layer3">
+          <div class="arch-row-label">HA / Networking</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">etcd Geo-Redundancy</span><span class="arch-chip">Dual-Stack Networking</span>
+            <span class="arch-chip">Multi-Pod Microservices</span><span class="arch-chip">30% Uptime ↑</span>
+          </div>
+        </div>
+        <div class="arch-row layer4">
+          <div class="arch-row-label">Security</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Cert-Manager</span><span class="arch-chip">TLS Lifecycle</span>
+            <span class="arch-chip">Nessus</span><span class="arch-chip">Blackduck</span><span class="arch-chip">Trivy</span>
+          </div>
+        </div>
+        <div class="arch-row layer5">
+          <div class="arch-row-label">Monitoring</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Prometheus</span><span class="arch-chip">Kafka Integration</span>
+            <span class="arch-chip">CloudWatch</span><span class="arch-chip">Alert Manager</span>
+          </div>
+        </div>
+        <div class="arch-row layer6">
+          <div class="arch-row-label">IaC / CI-CD</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Terraform</span><span class="arch-chip">Ansible</span>
+            <span class="arch-chip">Jenkins</span><span class="arch-chip">40% Less Manual Ops</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-heading" style="margin-top:2rem">SOC Multi-Agent Architecture — BlackHawk Networks</h2>
+    <div class="arch-section">
+      <div class="arch-title-bar"><span class="arch-label">Security Operations Center · Agentic AI · BE Innovative Award 2026</span></div>
+      <div class="arch-layers">
+        <div class="arch-row layer2">
+          <div class="arch-row-label">Agents</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Vulnerability Scorer</span><span class="arch-chip primary">Infra Fixer Agent</span>
+            <span class="arch-chip">Wiki Scanner Agent</span><span class="arch-chip">PII Data Mapper</span>
+          </div>
+        </div>
+        <div class="arch-row layer1">
+          <div class="arch-row-label">Orchestration</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">LangGraph</span><span class="arch-chip">LangChain</span>
+            <span class="arch-chip">Agent Router</span><span class="arch-chip">Tool Calling</span>
+          </div>
+        </div>
+        <div class="arch-row layer3">
+          <div class="arch-row-label">LLM</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">AWS Bedrock</span><span class="arch-chip primary">Claude AI</span>
+            <span class="arch-chip">LoRA Fine-Tuned Models</span>
+          </div>
+        </div>
+        <div class="arch-row layer4">
+          <div class="arch-row-label">Security Layer</div>
+          <div class="arch-row-items">
+            <span class="arch-chip primary">Prisma Cloud</span><span class="arch-chip">Vulnerability Reports</span>
+            <span class="arch-chip">Automated Remediation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ AI LAB ══ -->
+<div class="tab-content" id="tab-ailab">
+  <div class="content-area">
+    <h2 class="section-heading">AI Lab &amp; Experiments</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.5rem">Hands-on AI/ML projects built in the open — agentic pipelines, fine-tuned models, RAG systems, and security AI tools.</p>
+    <div class="lab-grid">
+      <div class="lab-card"><div class="lab-card-bar c-teal"></div><div class="lab-card-body">
+        <div class="lab-card-title">Multi-Agent SOC Platform</div>
+        <div class="lab-card-meta">BlackHawk Networks · 2026 · BE Innovative Award</div>
+        <div class="lab-card-desc">Agentic security ops — vulnerability scoring, infra auto-remediation using Claude AI, wiki scanning with PII detection. LangGraph multi-agent orchestration on AWS Bedrock.</div>
+        <div class="lab-card-tags"><span class="lab-tag">LangGraph</span><span class="lab-tag">AWS Bedrock</span><span class="lab-tag">Claude AI</span><span class="lab-tag">Prisma Cloud</span><span class="lab-tag">LoRA</span></div>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-purple"></div><div class="lab-card-body">
+        <div class="lab-card-title">CAPSTONE 2025 — Smart Emergency Response</div>
+        <div class="lab-card-meta">IIT Kanpur Capstone · Apr 2025 · Featured on Medium &amp; YouTube</div>
+        <div class="lab-card-desc">GPT-powered multi-agent emergency response system with domain agents for fire, medical, and crime. Anomaly detection via Isolation Forest, semantic search with FAISS and RAG.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Multi-Agent</span><span class="lab-tag">RAG</span><span class="lab-tag">FAISS</span><span class="lab-tag">Isolation Forest</span><span class="lab-tag">GPT</span></div>
+        <a href="https://github.com/rk-arise/CAPSTONE2025" target="_blank" class="lab-link">github.com/rk-arise/CAPSTONE2025 ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-rose"></div><div class="lab-card-body">
+        <div class="lab-card-title">VoiceGuard UEBA — AI Voice Banking Security</div>
+        <div class="lab-card-meta">Bank of Baroda Hackathon Finalist · 2025</div>
+        <div class="lab-card-desc">AI-powered fraud prevention platform using voice biometrics, behavioral analytics, and telecom intelligence. Sub-second risk scoring, 22 Indian language support.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Voice Biometrics</span><span class="lab-tag">Azure OpenAI</span><span class="lab-tag">PyTorch</span><span class="lab-tag">FastAPI</span><span class="lab-tag">Zero Trust</span></div>
+        <a href="https://github.com/rk-arise/voiceguard-ueba" target="_blank" class="lab-link">github.com/rk-arise/voiceguard-ueba ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-amber"></div><div class="lab-card-body">
+        <div class="lab-card-title">VulnFixer — Automated Security Remediation</div>
+        <div class="lab-card-meta">Open Source · Aug 2025</div>
+        <div class="lab-card-desc">Automated vulnerability analysis and fix generation using local Ollama AI with Bitbucket integration. Fully private, on-premise AI-driven security tooling — no API keys needed.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Ollama</span><span class="lab-tag">FastAPI</span><span class="lab-tag">Bitbucket</span><span class="lab-tag">Security AI</span></div>
+        <a href="https://github.com/rk-arise/vulnfixer" target="_blank" class="lab-link">github.com/rk-arise/vulnfixer ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-emerald"></div><div class="lab-card-body">
+        <div class="lab-card-title">QARAG — Intelligent Document Q&amp;A</div>
+        <div class="lab-card-meta">Python · Nov 2024</div>
+        <div class="lab-card-desc">RAG-powered app for PDF document processing. Upload, semantically index, and interact with an AI assistant using open-source LLMs and embedding-based semantic search.</div>
+        <div class="lab-card-tags"><span class="lab-tag">RAG</span><span class="lab-tag">Open-Source LLMs</span><span class="lab-tag">Embeddings</span><span class="lab-tag">Python</span></div>
+        <a href="https://github.com/rk-arise/QA_RAG" target="_blank" class="lab-link">github.com/rk-arise/QA_RAG ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-sky"></div><div class="lab-card-body">
+        <div class="lab-card-title">Conversational RAG</div>
+        <div class="lab-card-meta">Python · Oct 2024</div>
+        <div class="lab-card-desc">Multi-turn conversational RAG pipeline using Groq for ultra-fast LLM inference and HuggingFace embeddings with session memory for context-aware document chat.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Groq</span><span class="lab-tag">HuggingFace</span><span class="lab-tag">RAG</span><span class="lab-tag">Memory</span></div>
+        <a href="https://github.com/rk-arise/Conversational_RAG" target="_blank" class="lab-link">github.com/rk-arise/Conversational_RAG ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-purple"></div><div class="lab-card-body">
+        <div class="lab-card-title">LangGraph Experiments</div>
+        <div class="lab-card-meta">Jupyter Notebook · Dec 2025</div>
+        <div class="lab-card-desc">Exploration of LangGraph patterns — tool-calling agents, stateful cyclic graphs, conditional routing, and human-in-the-loop agentic workflow designs.</div>
+        <div class="lab-card-tags"><span class="lab-tag">LangGraph</span><span class="lab-tag">Agentic AI</span><span class="lab-tag">State Machines</span></div>
+        <a href="https://github.com/rk-arise/langgraph" target="_blank" class="lab-link">github.com/rk-arise/langgraph ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-indigo"></div><div class="lab-card-body">
+        <div class="lab-card-title">LLM Fine-Tuning with LoRA &amp; Ollama</div>
+        <div class="lab-card-meta">Python · 2025</div>
+        <div class="lab-card-desc">Fine-tuned open-source LLMs using LoRA adapters via Ollama for domain-specific on-premise tasks, reducing inference latency while preserving output quality.</div>
+        <div class="lab-card-tags"><span class="lab-tag">LoRA</span><span class="lab-tag">Ollama</span><span class="lab-tag">Quantization</span><span class="lab-tag">On-Prem</span></div>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-navy"></div><div class="lab-card-body">
+        <div class="lab-card-title">PyTorch &amp; IITK-ML Notebooks</div>
+        <div class="lab-card-meta">Jupyter · IIT Kanpur · 2024–25</div>
+        <div class="lab-card-desc">Deep learning coursework — CNNs, RNNs, attention mechanisms, transformer architectures, GANs, and model fine-tuning through hands-on notebooks.</div>
+        <div class="lab-card-tags"><span class="lab-tag">PyTorch</span><span class="lab-tag">CNN</span><span class="lab-tag">Transformers</span><span class="lab-tag">GANs</span></div>
+        <a href="https://github.com/rk-arise/pytorch" target="_blank" class="lab-link">github.com/rk-arise/pytorch ↗</a>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-teal"></div><div class="lab-card-body">
+        <div class="lab-card-title">AxoniousAgent <span class="private-badge">Private</span></div>
+        <div class="lab-card-meta">Python · FastAPI · PostgreSQL · ClickHouse · May 2026</div>
+        <div class="lab-card-desc">Enterprise AI agent inventory platform — single pane of glass for all autonomous agents across GitHub Copilot, M365 Copilot, Glean, Atlassian Rovo, Claude, and custom-built agents. Multi-tenant FastAPI backend with VPC-deployable polling daemon and per-provider platform adapters.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Python</span><span class="lab-tag">FastAPI</span><span class="lab-tag">PostgreSQL</span><span class="lab-tag">ClickHouse</span><span class="lab-tag">Docker</span><span class="lab-tag">Multi-Tenant</span></div>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-emerald"></div><div class="lab-card-body">
+        <div class="lab-card-title">Artha — Personal Finance for India <span class="private-badge">Private</span></div>
+        <div class="lab-card-meta">Dart · Flutter · Android · May 2026</div>
+        <div class="lab-card-desc">Android expense tracker for Indian users — auto-reads and parses bank SMS across HDFC, SBI, ICICI, Axis, Kotak, UPI wallets and credit cards. Real-time transaction detection, smart merchant extraction, spending categorisation, and monthly budgets. All stored locally on-device.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Dart</span><span class="lab-tag">Flutter</span><span class="lab-tag">Android</span><span class="lab-tag">SMS Parsing</span><span class="lab-tag">Local-First</span></div>
+      </div></div>
+
+      <div class="lab-card"><div class="lab-card-bar c-purple"></div><div class="lab-card-body">
+        <div class="lab-card-title">Daaricore <span class="private-badge">Private</span></div>
+        <div class="lab-card-meta">Python · Milvus · Docker · Oct 2025</div>
+        <div class="lab-card-desc">Full-stack AI application with Python backend, frontend, Milvus vector store, and Nginx — containerised via Docker Compose with separate dev and production configurations.</div>
+        <div class="lab-card-tags"><span class="lab-tag">Python</span><span class="lab-tag">Milvus</span><span class="lab-tag">Docker Compose</span><span class="lab-tag">Nginx</span><span class="lab-tag">Full-Stack</span></div>
+      </div></div>
+
+    </div>
+
+    <h2 class="section-heading" style="margin-top:2.5rem">GitHub Repositories</h2>
+    <div class="gh-grid">
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/CAPSTONE2025</div><div class="gh-repo-desc">Smart Emergency Response — GPT multi-agent + RAG</div><div class="gh-repo-meta">Jupyter · Apr 2025</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/voiceguard-ueba</div><div class="gh-repo-desc">AI Voice Banking Security Platform</div><div class="gh-repo-meta">Python · Sep 2025</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/vulnfixer</div><div class="gh-repo-desc">Automated Vulnerability Fixing with Local Ollama AI</div><div class="gh-repo-meta">Python · Aug 2025</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/langgraph</div><div class="gh-repo-desc">LangGraph agentic workflow experiments</div><div class="gh-repo-meta">Jupyter · Dec 2025</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/QA_RAG</div><div class="gh-repo-desc">Intelligent Document Q&amp;A with RAG</div><div class="gh-repo-meta">Python · Nov 2024</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/Conversational_RAG</div><div class="gh-repo-desc">Conversational RAG — Groq + HuggingFace</div><div class="gh-repo-meta">Python · Oct 2024</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/langflow</div><div class="gh-repo-desc">LangFlow multi-agent pipeline experiments</div><div class="gh-repo-meta">Python · Dec 2024</div></div>
+      <div class="gh-repo"><div class="gh-repo-name">rk-arise/pytorch</div><div class="gh-repo-desc">PyTorch deep learning notebooks</div><div class="gh-repo-meta">Jupyter · Oct 2024</div></div>
+      <div class="gh-repo" style="border-color:#e2e8f0"><div class="gh-repo-name" style="color:var(--muted)">AxoniousAgent <span class="private-badge">Private</span></div><div class="gh-repo-desc">Enterprise AI agent inventory — Copilot, Claude, Glean, Rovo in one platform</div><div class="gh-repo-meta">Python · FastAPI · May 2026</div></div>
+      <div class="gh-repo" style="border-color:#e2e8f0"><div class="gh-repo-name" style="color:var(--muted)">Artha <span class="private-badge">Private</span></div><div class="gh-repo-desc">Android personal finance app — auto-parses Indian bank SMS &amp; UPI</div><div class="gh-repo-meta">Dart · Flutter · May 2026</div></div>
+      <div class="gh-repo" style="border-color:#e2e8f0"><div class="gh-repo-name" style="color:var(--muted)">Daaricore <span class="private-badge">Private</span></div><div class="gh-repo-desc">Full-stack AI app with Milvus vector store, Python backend &amp; frontend</div><div class="gh-repo-meta">Python · Milvus · Oct 2025</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROJECTS ══ -->
+<div class="tab-content" id="tab-projects">
+  <div class="content-area">
+    <h2 class="section-heading">Key Projects</h2>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">Multi-Agent SOC System</span><span class="proj-year">2026 · BHN</span></div>
+        <p class="proj-desc">Multi-agent platform for automated security ops — vulnerability scoring, detection, and infra resolution using AWS Bedrock, LangGraph, Claude AI, and Prisma Cloud. Awarded BE Innovative 2026.</p>
+        <div class="proj-tags"><span class="proj-tag">LangGraph</span><span class="proj-tag">AWS Bedrock</span><span class="proj-tag">Claude AI</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">QARAG — Intelligent Document Q&amp;A</span><span class="proj-year">Jan–May 2025</span></div>
+        <p class="proj-desc">RAG-powered application for intelligent PDF Q&amp;A using open-source LLMs and embedding-based semantic search.</p>
+        <div class="proj-tags"><span class="proj-tag">RAG</span><span class="proj-tag">LLMs</span><span class="proj-tag">Embeddings</span></div>
+        <a href="https://github.com/rk-arise/QA_RAG" target="_blank" class="proj-link">github.com/rk-arise/QA_RAG ↗</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">Conversational RAG</span></div>
+        <p class="proj-desc">Multi-turn RAG pipeline using Groq + HuggingFace with session memory for context-aware document chat.</p>
+        <div class="proj-tags"><span class="proj-tag">Groq</span><span class="proj-tag">HuggingFace</span><span class="proj-tag">RAG</span></div>
+        <a href="https://github.com/rk-arise/Conversational_RAG" target="_blank" class="proj-link">github.com/rk-arise/Conversational_RAG ↗</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">WSL 2025 — Sign Language Translation</span><span class="proj-year">IIT Kanpur · 2025</span></div>
+        <p class="proj-desc">Real-time Indian Sign Language (ISL) to English translation using CNN + LSTM with transformer embeddings and NLP processing.</p>
+        <div class="proj-tags"><span class="proj-tag">CNN</span><span class="proj-tag">LSTM</span><span class="proj-tag">Transformers</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">Voice Agents — Bidirectional Pipeline</span><span class="proj-year">2025</span></div>
+        <p class="proj-desc">Text-to-voice and voice-to-text using Sarvam AI, LiveKit, and OpenAI for real-time interaction. Bank of Baroda Hackathon 2025 Finalist.</p>
+        <div class="proj-tags"><span class="proj-tag">Sarvam AI</span><span class="proj-tag">LiveKit</span><span class="proj-tag">OpenAI</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">LLM Fine-Tuning with LoRA &amp; Ollama</span><span class="proj-year">2025</span></div>
+        <p class="proj-desc">Domain-specific on-premise LLM fine-tuning with LoRA adapters, optimising inference latency and memory footprint.</p>
+        <div class="proj-tags"><span class="proj-tag">LoRA</span><span class="proj-tag">Ollama</span><span class="proj-tag">Quantization</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">OpenAI Chatbot Flow</span></div>
+        <p class="proj-desc">Scalable OpenAI chatbot built with LangFlow using prompt engineering and embedding-based retrieval, deployed via Kubernetes and Helm.</p>
+        <div class="proj-tags"><span class="proj-tag">LangFlow</span><span class="proj-tag">OpenAI</span><span class="proj-tag">Kubernetes</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-header"><span class="proj-name">Machine Translation — Indian Languages</span></div>
+        <p class="proj-desc">Neural machine translation using LSTM and Transformer architectures with attention for low-resource Indian language translation.</p>
+        <div class="proj-tags"><span class="proj-tag">LSTM</span><span class="proj-tag">Transformers</span><span class="proj-tag">NLP</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="tab-content" id="tab-education">
+  <div class="content-area">
+    <h2 class="section-heading">Education</h2>
+    <div class="edu-cards">
+      <div class="edu-card iitk">
+        <div class="edu-school">Indian Institute of Technology (IIT), Kanpur</div>
+        <div class="edu-degree">E-Masters in Artificial Intelligence and Machine Learning</div>
+        <div class="edu-period">Sep 2024 – Jul 2026</div>
+        <div class="edu-gpa">CPI: 8.83 / 10</div>
+        <div class="edu-courses">Machine Learning · Deep Learning · PyTorch · NLP · Transformers · Attention Mechanisms · GANs · CNNs · Embeddings · Prompt Engineering · Model Fine-Tuning · Scikit-learn</div>
+      </div>
+      <div class="edu-card nmit">
+        <div class="edu-school">Nitte Meenakshi Institute of Technology (NMIT), Bangalore</div>
+        <div class="edu-degree">B.E. in Computer Science and Engineering</div>
+        <div class="edu-period">Aug 2015 – Aug 2019</div>
+        <div class="edu-gpa">CGPA: 8.72 / 10</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CREDENTIALS ══ -->
+<div class="tab-content" id="tab-credentials">
+  <div class="content-area">
+    <h2 class="section-heading">Certifications</h2>
+    <div class="cert-cards">
+
+      <!-- CKAD -->
+      <div class="cert-card">
+        <div class="cert-card-header k8s">
+          <div class="cert-icon">⎈</div>
+          <div class="cert-card-title">
+            <div class="cert-name">Certified Kubernetes Application Developer</div>
+            <span class="cert-issuer-badge k8s">The Linux Foundation</span>
+          </div>
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-meta-row">
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Issued</span>
+              <span class="cert-meta-value">Oct 16, 2023</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Expires</span>
+              <span class="cert-meta-value">Oct 16, 2026</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Level</span>
+              <span class="cert-meta-value">Intermediate · Performance-based</span>
+            </div>
+          </div>
+          <div class="cert-desc">Demonstrated ability to define application resources and use core primitives to build, monitor, and troubleshoot scalable applications in Kubernetes. Passed a 2-hour proctored hands-on exam.</div>
+          <div class="cert-skill-tags">
+            <span class="cert-skill-tag">Core Concepts</span>
+            <span class="cert-skill-tag">Multi-Container Pods</span>
+            <span class="cert-skill-tag">Observability</span>
+            <span class="cert-skill-tag">Pod Design</span>
+            <span class="cert-skill-tag">Services &amp; Networking</span>
+            <span class="cert-skill-tag">State Persistence</span>
+            <span class="cert-skill-tag">ConfigMaps &amp; Secrets</span>
+          </div>
+          <div class="cert-id">Credential ID: LF-a5sgy732ig</div>
+        </div>
+      </div>
+
+      <!-- Gen AI -->
+      <div class="cert-card">
+        <div class="cert-card-header ai">
+          <div class="cert-icon">🧠</div>
+          <div class="cert-card-title">
+            <div class="cert-name">Generative AI with Large Language Models</div>
+            <span class="cert-issuer-badge ai">DeepLearning.AI · Coursera</span>
+          </div>
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-meta-row">
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Completed</span>
+              <span class="cert-meta-value">Aug 16, 2025</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Duration</span>
+              <span class="cert-meta-value">16 hours</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Rating</span>
+              <span class="cert-meta-value">4.8 ★ (437K+ enrolled)</span>
+            </div>
+          </div>
+          <div class="cert-desc">Foundational knowledge and practical skills in generative AI — LLM lifecycle, fine-tuning with RLHF, model evaluation, and deployment at scale. Instruction by AWS AI practitioners actively deploying AI in production.</div>
+          <div class="cert-skill-tags">
+            <span class="cert-skill-tag">Fine-Tuning</span>
+            <span class="cert-skill-tag">RLHF</span>
+            <span class="cert-skill-tag">Model Evaluation</span>
+            <span class="cert-skill-tag">LLM Deployment</span>
+            <span class="cert-skill-tag">Scalability</span>
+            <span class="cert-skill-tag">Prompt Engineering</span>
+            <span class="cert-skill-tag">Model Optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AZ-204 -->
+      <div class="cert-card full">
+        <div class="cert-card-header az">
+          <div class="cert-icon">☁</div>
+          <div class="cert-card-title">
+            <div class="cert-name">AZ-204: Microsoft Azure Developer Associate</div>
+            <span class="cert-issuer-badge az">Microsoft</span>
+          </div>
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-meta-row">
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Year</span>
+              <span class="cert-meta-value">2025</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="cert-meta-label">Level</span>
+              <span class="cert-meta-value">Associate</span>
+            </div>
+          </div>
+          <div class="cert-desc">Validates skills in designing, building, testing, and maintaining cloud applications and services on Microsoft Azure — including compute, storage, security, and API integration.</div>
+          <div class="cert-skill-tags">
+            <span class="cert-skill-tag">Azure Compute</span>
+            <span class="cert-skill-tag">Azure Storage</span>
+            <span class="cert-skill-tag">API Management</span>
+            <span class="cert-skill-tag">Azure Security</span>
+            <span class="cert-skill-tag">Monitoring &amp; Logging</span>
+            <span class="cert-skill-tag">Containerisation</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ AWARDS ══ -->
+<div class="tab-content" id="tab-awards">
+  <div class="content-area">
+    <h2 class="section-heading">Awards &amp; Recognition</h2>
+    <div class="award-grid">
+      <div class="award-card gold">
+        <div class="award-header"><span class="award-title">BE Innovative Award</span><span class="award-year">2026</span></div>
+        <div class="award-org">BlackHawk Networks</div>
+        <div class="award-desc">Recognised for development of the Multi-Agent SOC system.</div>
+        <div class="award-citation">"Thank you for the support you provided to customer (Rakuten and others) when most of the other SMEs were not available." — Sandeep Jain, BHN Networks</div>
+      </div>
+      <div class="award-card gold">
+        <div class="award-header"><span class="award-title">COO Excellence Award</span><span class="award-year">Oct 2025</span></div>
+        <div class="award-org">Ribbon Communications</div>
+        <div class="award-desc">Outstanding contributions to Acumen Builder project and major Altice customer win.</div>
+        <div class="award-citation">"Instrumental in demonstrating practical AI capabilities using 3rd party data which is key to automating the multi-vendor network."</div>
+      </div>
+      <div class="award-card teal">
+        <div class="award-header"><span class="award-title">Achieve Award</span><span class="award-year">Nov 2025</span></div>
+        <div class="award-org">Ribbon Communications</div>
+        <div class="award-citation">"Thank you for demonstrating exceptional commitment and going the extra mile to restore Five9's problematic RAMP GR back into proper service. Your expertise and willingness to work outside regular hours ensured operation."</div>
+      </div>
+      <div class="award-card purple">
+        <div class="award-header"><span class="award-title">Finalist — Bank of Baroda Technothon 2025</span><span class="award-year">2025</span></div>
+        <div class="award-org">Bank of Baroda</div>
+        <div class="award-desc">National-level hackathon finalist for VoiceGuard — a secure voice-based banking application using AI/ML.</div>
+      </div>
+      <div class="award-card silver">
+        <div class="award-header"><span class="award-title">STAR Award</span><span class="award-year">Oct 2023</span></div>
+        <div class="award-org">Ribbon Communications</div>
+        <div class="award-desc">Recognised for contributions to RAMP Kubernetes platform stability and security vulnerability remediation.</div>
+      </div>
+      <div class="award-card silver">
+        <div class="award-header"><span class="award-title">Rising Star Award</span><span class="award-year">May 2022</span></div>
+        <div class="award-org">Ribbon Communications / Sonus Networks</div>
+        <div class="award-desc">Exceptional design and implementation of Ribbon Automation Framework (RAF) for SBC provisioning on VMware and KVM.</div>
+      </div>
+
+      <div class="award-card silver">
+        <div class="award-header"><span class="award-title">Customer Handling Award</span><span class="award-year">Ribbon Communications</span></div>
+        <div class="award-org">Ribbon Communications</div>
+        <div class="award-desc">Recognised for exceptional customer escalation management and going above and beyond to support enterprise customers in critical situations.</div>
+      </div>
+
+      <div class="award-card silver">
+        <div class="award-header"><span class="award-title">Product Delivery Award</span><span class="award-year">Ribbon Communications</span></div>
+        <div class="award-org">Ribbon Communications</div>
+        <div class="award-desc">Recognised for outstanding contributions to on-time and high-quality product delivery across the RAMP platform.</div>
+      </div>
+
+      <div class="award-card silver">
+        <div class="award-header"><span class="award-title">Service Award</span><span class="award-year">Ribbon Communications</span></div>
+        <div class="award-org">Ribbon Communications</div>
+        <div class="award-desc">Long-service recognition award from Ribbon Communications acknowledging sustained commitment and contribution to the organisation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STRATEGY ══ -->
+<div class="tab-content" id="tab-strategy">
+  <div class="content-area">
+    <h2 class="section-heading">Strategy &amp; Advisory</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.5rem">As Staff Engineer and Engineering Lead, contributing beyond feature delivery — driving platform decisions, supporting teams, and ensuring engineering quality at scale.</p>
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="strategy-card-title">
+          <div class="strategy-icon" style="background:var(--sky-lt)">🏗️</div>
+          Architecture &amp; Design Reviews
+        </div>
+        <ul class="strategy-list">
+          <li>Active in architecture review meetings — evaluating proposals, flagging scalability risks, recommending distributed system patterns.</li>
+          <li>Led RAMP Geo-Redundant deployment using etcd across OpenShift and Kubernetes BareMetal — 30% uptime improvement.</li>
+          <li>Designed multi-agent LangFlow architecture for Acumen Builder — drove Altice win and COO Excellence Award 2025.</li>
+          <li>Advised SOC agent architecture at BHN — selected AWS Bedrock + LangGraph for scalable agentic workflows.</li>
+        </ul>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-card-title">
+          <div class="strategy-icon" style="background:var(--teal-lt)">🚀</div>
+          Deployment &amp; Production Support
+        </div>
+        <ul class="strategy-list">
+          <li>Deployment guidance across teams — Kubernetes rollouts, Helm debugging, container networking, multi-cluster coordination.</li>
+          <li>On-call owner for RAMP stability; resolved critical Five9's GPS RAMP GR failure outside regular hours.</li>
+          <li>Upgrade support for SBC deployments across VMware, KVM, and OpenStack.</li>
+          <li>Established vulnerability scanning (Blackduck, Nessus, Trivy) as CI/CD gates before production.</li>
+        </ul>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-card-title">
+          <div class="strategy-icon" style="background:var(--amber-lt)">⚙️</div>
+          CI/CD &amp; Platform Engineering
+        </div>
+        <ul class="strategy-list">
+          <li>Designed Jenkins-based CI/CD pipelines with security scanning, Helm deployments, and multi-environment promotion gates.</li>
+          <li>Reduced provisioning effort 40% via reusable Terraform and Ansible automation across teams and clouds.</li>
+          <li>Standardised Helm chart patterns enabling consistent deployment across OpenShift, AKS, and EKS clusters.</li>
+          <li>Automated TLS certificate lifecycle management via Cert-Manager — eliminating manual certificate rotation.</li>
+        </ul>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-card-title">
+          <div class="strategy-icon" style="background:var(--purple-lt)">🤝</div>
+          Cross-Team Collaboration
+        </div>
+        <ul class="strategy-list">
+          <li>Collaborated with product managers, QA, and Agile teams to drive features from concept to production.</li>
+          <li>13 new features and 160+ JIRA tickets delivered in 1.5 years — balancing reliability with new capabilities.</li>
+          <li>Achieve Award (Nov 2025) for restoring critical customer-facing service outside working hours.</li>
+          <li>Customer handling recognition for enterprise support to Rakuten and other major customers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MENTORING ══ -->
+<div class="tab-content" id="tab-mentoring">
+  <div class="content-area">
+    <h2 class="section-heading">Teaching &amp; Mentoring</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.5rem">As Staff Engineer and Engineering Lead, actively supporting engineers through hands-on mentoring, code reviews, pair debugging, and architecture guidance.</p>
+
+    <h2 class="section-heading">Mentees at Ribbon Communications</h2>
+    <div class="mentee-grid">
+      <div class="mentee-card c1">
+        <div class="mentee-card-num">01</div>
+        <div class="mentee-card-title">Junior Engineer — Platform &amp; Kubernetes Onboarding</div>
+        <div class="mentee-card-desc">Guided through Kubernetes fundamentals, OpenShift deployment workflows, Helm chart authoring, and CI/CD pipeline practices. Helped them independently deliver their first production feature within three months.</div>
+      </div>
+      <div class="mentee-card c2">
+        <div class="mentee-card-num">02</div>
+        <div class="mentee-card-title">Engineer — Security &amp; Compliance Practices</div>
+        <div class="mentee-card-desc">Mentored on Nessus scanning, Blackduck dependency analysis, TLS certificate management with Cert-Manager, and security gates in Jenkins pipelines. They went on to independently own the security scanning process.</div>
+      </div>
+      <div class="mentee-card c3">
+        <div class="mentee-card-num">03</div>
+        <div class="mentee-card-title">Engineer — AI/ML Integration &amp; LangChain</div>
+        <div class="mentee-card-desc">Introduced RAG pipeline concepts, LangChain and LangFlow patterns, Milvus integration, and prompt engineering. Pair-programmed on the AI RAGbot feature and guided debugging of LLM pipelines in production.</div>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Staff-Level Knowledge Sharing</h2>
+    <div class="strategy-grid" style="margin-top:0">
+      <div class="strategy-card">
+        <ul class="strategy-list">
+          <li>Support teammates in architecture review discussions — tradeoffs in distributed systems, agent patterns, and cloud-native deployments.</li>
+          <li>Help debug complex Kubernetes networking issues, pod scheduling failures, and Helm chart configuration problems.</li>
+          <li>Share context during sprint planning to clarify scope and risk of infrastructure changes.</li>
+        </ul>
+      </div>
+      <div class="strategy-card">
+        <ul class="strategy-list">
+          <li>Assist in on-call rotations — provide runbooks, debugging paths, and escalation guidance for RAMP platform incidents.</li>
+          <li>Introduced the team to MCP (Model Context Protocol) tooling for Bitbucket and RAMP application workflows.</li>
+          <li>Collaborated on WSL 2025 Indian Sign Language project at IIT Kanpur Exploration Lab alongside research peers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>rakeshbr98@gmail.com &nbsp;·&nbsp; linkedin.com/in/rakesh-b-r &nbsp;·&nbsp; github.com/rk-arise</p>
+  <p>Updated June 2026</p>
+</footer>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
